@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rigtopia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: offshore platform seen from the water. Hero with the animated rig,
+   then a steel spec plate, then sections that sink deeper (darker) toward the seabed. */
+@font-face{font-family:"04b03";src:url(assets/04b03.ttf) format("truetype");font-display:block}
+:root{
+  --deeper:#06182c; --deep:#0b2a4a;
+  --d1:#174f8c; --d2:#123f72; --d3:#0d3059;
+  --sea:#1c5fa8; --sky:#4a90d9;
+  --foam:#eaf4ff; --ink:#e8f1fb; --steel:#a9bdd1;
+  --rig:#e2561d; --rig-hi:#f4813a; --sun:#ffe08a; --rig-ink:#1a0a04;
+  --px:"04b03","Courier New",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--deep)}
+body{margin:0;background:var(--deep);color:var(--ink);font-family:var(--px);font-size:16px;line-height:1.5;letter-spacing:.5px;-webkit-font-smoothing:none;font-smooth:never;overflow-x:hidden}
+img{image-rendering:pixelated;display:block}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--sun)}
+.eyebrow i{width:8px;height:8px;background:var(--rig);display:block;flex:none}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance;text-transform:uppercase;line-height:1.05;letter-spacing:1px}
+h1{font-size:64px;color:var(--foam)}
+h2{font-size:40px;color:var(--foam)}
+h3{font-size:24px;color:var(--foam)}
+p{margin:0;max-width:52ch}
+.lead{font-size:24px;line-height:1.35;color:var(--ink)}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:40px;line-height:1;color:var(--foam);letter-spacing:2px}
+.brand b{font-weight:400;color:var(--rig-hi)}
+.brand svg{width:40px;height:40px}
+.nav{display:flex;gap:24px;align-items:center;font-size:16px;letter-spacing:2px;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--steel)}
+.nav a:hover{color:var(--sun)}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--sun)}
+.status i{width:8px;height:8px;background:var(--sun);animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* hero */
+.hero{padding-top:24px;padding-bottom:72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+.actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;font-family:var(--px);font-size:24px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:12px 24px;border:0;cursor:pointer;line-height:1.2;transition:transform .08s steps(2),box-shadow .08s steps(2)}
+.btn-main{background:var(--rig);color:var(--rig-ink);box-shadow:0 8px 0 #8d3510,8px 8px 0 8px #8d3510}
+.btn-main:hover{background:var(--rig-hi)}
+.btn-main:active{transform:translateY(8px);box-shadow:0 0 0 #8d3510,8px 0 0 8px #8d3510}
+.btn-main[aria-disabled="true"]{cursor:default}
+.btn-ghost{background:transparent;color:var(--foam);box-shadow:inset 0 0 0 4px var(--steel)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 4px var(--sun);color:var(--sun)}
+.frame{justify-self:center;width:100%;max-width:560px;background:var(--sky);box-shadow:0 0 0 8px var(--foam),0 0 0 16px var(--sea),24px 24px 0 16px var(--deeper)}
+.frame img{width:100%;height:auto;aspect-ratio:1/1}
+
+/* waves */
+.waves{height:32px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' shape-rendering='crispEdges'%3E%3Crect y='8' width='64' height='24' fill='%23174f8c'/%3E%3Crect x='16' y='0' width='24' height='8' fill='%23174f8c'/%3E%3Crect x='16' y='0' width='24' height='4' fill='%234a90d9'/%3E%3Crect y='8' width='16' height='4' fill='%234a90d9'/%3E%3Crect x='40' y='8' width='24' height='4' fill='%234a90d9'/%3E%3C/svg%3E") repeat-x 0 bottom;animation:drift 6s steps(8) infinite}
+@keyframes drift{to{background-position-x:64px}}
+
+/* depth sections */
+.deck{padding-top:72px;padding-bottom:80px}
+.deck .wrap{display:flex;flex-direction:column;gap:40px}
+.d1{background:var(--d1)}.d2{background:var(--d2)}.d3{background:var(--d3)}
+.head{display:flex;flex-direction:column;gap:16px}
+
+/* spec plate */
+.plate{position:relative;background:#c9d6e3;color:#0b2038;padding:40px;box-shadow:0 0 0 8px #7e93a9,16px 16px 0 8px var(--deeper)}
+.plate::before,.plate::after,.plate .rv-b::before,.plate .rv-b::after{content:"";position:absolute;width:12px;height:12px;background:#7e93a9;box-shadow:inset -4px -4px 0 #5d7288}
+.plate::before{top:12px;left:12px}.plate::after{top:12px;right:12px}
+.rv-b::before{bottom:12px;left:12px}.rv-b::after{bottom:12px;right:12px}
+.plate-title{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#3b5570;border-bottom:4px solid #0b2038;padding-bottom:16px;margin-bottom:24px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0}
+.spec{display:flex;flex-direction:column;gap:8px;min-width:0}
+.spec dt{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#3b5570}
+.spec dd{margin:0;font-size:32px;line-height:1.1;color:#0b2038;letter-spacing:1px}
+.spec dd.tba{color:#b8430f}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--deeper);padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:inset 0 4px 0 var(--rig)}
+.card .tag{font-size:16px;letter-spacing:2px;color:var(--sun);text-transform:uppercase}
+.card p{color:var(--steel)}
+
+/* voyage */
+.voyage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.leg{display:flex;flex-direction:column;gap:16px;padding:24px;border:4px solid var(--sky);min-width:0}
+.leg p{color:var(--steel)}
+.chip{align-self:flex-start;font-size:16px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px}
+.chip.now{background:var(--sun);color:#2b1d00}
+.chip.next{background:var(--rig);color:var(--rig-ink)}
+.chip.later{background:transparent;color:var(--steel);box-shadow:inset 0 0 0 4px var(--steel)}
+
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;list-style:none;margin:0;padding:0}
+.gallery figure{margin:0;display:flex;flex-direction:column;gap:20px;transition:transform .12s steps(2)}
+.gallery figure:hover{transform:translateY(-8px)}
+.gallery img{width:100%;height:auto;aspect-ratio:1/1;background:var(--sky);box-shadow:0 0 0 4px var(--foam),0 0 0 8px var(--sea),12px 12px 0 8px var(--deeper)}
+.gallery figcaption{display:flex;justify-content:space-between;gap:12px;align-items:baseline;text-transform:uppercase;letter-spacing:2px}
+.gallery figcaption b{font-weight:400;font-size:24px;color:var(--foam)}
+.gallery figcaption span{font-size:16px;color:var(--sun)}
+.note{font-size:16px;color:var(--steel)}
+
+/* sound */
+.sound{position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;font-family:var(--px);font-size:16px;letter-spacing:2px;text-transform:uppercase;color:var(--foam);background:var(--deeper);border:0;padding:12px 16px;cursor:pointer;box-shadow:0 0 0 4px var(--foam),8px 8px 0 4px #000}
+.sound:hover{color:var(--sun)}
+.sound:active{transform:translate(4px,4px)}
+.eq{display:flex;align-items:flex-end;gap:4px;height:16px}
+.eq i{display:block;width:4px;height:4px;background:var(--rig-hi)}
+.sound.on .eq i{animation:eq .8s steps(4) infinite}
+.sound.on .eq i:nth-child(2){animation-delay:-.2s}
+.sound.on .eq i:nth-child(3){animation-delay:-.5s}
+.sound.on .eq i:nth-child(4){animation-delay:-.7s}
+.sound:not(.on) #soundLabel{animation:blink 1.2s steps(2) infinite}
+@keyframes eq{0%{height:4px}25%{height:16px}50%{height:8px}75%{height:12px}100%{height:4px}}
+
+/* crew */
+.cta{padding-top:72px;padding-bottom:72px;background:var(--deeper)}
+.cta .wrap{display:flex;flex-direction:column;gap:24px;align-items:flex-start}
+
+footer{background:var(--deeper);padding-top:32px;padding-bottom:40px;border-top:4px solid var(--d3);color:var(--steel);font-size:16px}
+footer .wrap{display:flex;flex-direction:column;gap:16px}
+.links{display:flex;gap:24px;flex-wrap:wrap;text-transform:uppercase;letter-spacing:2px}
+.links a{text-decoration:none;color:var(--foam)}
+.links a:hover{color:var(--sun)}
+.fine{max-width:80ch;line-height:1.6}
+
+
+[hidden]{display:none!important}
+.nav{flex-wrap:wrap;gap:8px 20px}
+/* logo */
+.brand img{height:64px;width:auto;image-rendering:auto;filter:drop-shadow(0 4px 0 rgba(6,24,44,.55))}
+.foot-logo{height:44px;width:auto;image-rendering:auto;margin-bottom:8px}
+
+/* animated background: fixed pixel canvas behind everything */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;image-rendering:pixelated;display:block;pointer-events:none}
+.top,main,footer{position:relative;z-index:1}
+.hero-copy h1,.hero-copy .lead,.hero-copy .eyebrow{text-shadow:0 3px 0 rgba(6,24,44,.85)}
+.hero{background:transparent}
+.waves{display:none}
+.d1{background:rgba(23,79,140,.84)}.d2{background:rgba(18,63,114,.86)}.d3{background:rgba(13,48,89,.88)}
+.cta{background:rgba(6,24,44,.88)}
+footer{background:rgba(6,24,44,.94)}
+
+/* whitelist */
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;width:100%;align-items:start}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px 16px;background:var(--d3);padding:20px;box-shadow:inset 0 4px 0 var(--rig),0 0 0 4px var(--deeper)}
+.step.ok{box-shadow:inset 0 4px 0 var(--sun),0 0 0 4px var(--deeper)}
+.step-n{grid-row:span 2;width:48px;height:48px;background:var(--sun);color:#2b1d00;font-size:32px;display:grid;place-items:center}
+.step.ok .step-n{background:#8fe3a1}
+.step h3{font-size:24px}
+.step p{color:var(--steel);font-size:16px}
+.step-ctl{grid-column:2;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn.sm{font-size:16px;padding:8px 16px}
+.chk{position:relative;display:inline-flex;align-items:center;gap:10px;font-size:16px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--foam)}
+.chk input{position:absolute;opacity:0;width:24px;height:24px;margin:0;left:0;top:0;cursor:pointer}
+.chk .box{width:24px;height:24px;box-shadow:inset 0 0 0 4px var(--steel);flex:none;position:relative}
+.chk input:checked+.box{background:var(--sun);box-shadow:inset 0 0 0 4px var(--sun)}
+.chk input:checked+.box::after{content:"";position:absolute;inset:6px;background:#2b1d00}
+.chk input:focus-visible+.box{outline:4px solid var(--sun);outline-offset:4px}
+.chk.dis{opacity:.45;cursor:not-allowed}
+.chk.dis input{cursor:not-allowed}
+.form{position:relative;background:#c9d6e3;color:#0b2038;padding:32px;box-shadow:0 0 0 8px #7e93a9,16px 16px 0 8px var(--deeper)}
+.form-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#3b5570;border-bottom:4px solid #0b2038;padding-bottom:12px;margin-bottom:20px}
+.lock{display:inline-block;background:#0b2038;color:var(--sun);font-size:16px;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;margin-bottom:16px}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:8px}
+fieldset:disabled{opacity:.5}
+.form label.lbl{font-size:16px;letter-spacing:2px;text-transform:uppercase;color:#3b5570;margin-top:8px}
+.form input[type=text]{width:100%;font-family:var(--px);font-size:24px;letter-spacing:1px;color:#0b2038;background:#eef4fa;border:0;border-radius:0;padding:12px 16px;box-shadow:inset 0 0 0 4px #0b2038}
+.form input[type=text]::placeholder{color:#7e93a9}
+.form input[type=text]:focus-visible{outline:4px solid #e2561d;outline-offset:2px}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{color:#b8430f;font-size:16px;min-height:24px;max-width:none}
+.form .btn-main{align-self:flex-start;margin-top:8px}
+.form .btn[disabled]{cursor:not-allowed}
+.done{display:flex;flex-direction:column;gap:12px}
+.done h3{color:#0b2038}
+.done p{color:#0b2038;max-width:none}
+.done .mono{font-size:16px;letter-spacing:1px;word-break:break-all;background:#eef4fa;padding:8px 12px;box-shadow:inset 0 0 0 4px #0b2038}
+.demo{font-size:16px;color:#b8430f}
+@media (max-width:900px){.wl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.brand img{height:44px}.form{padding:24px 20px}.step{padding:16px}}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:48px}
+  .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards,.voyage{grid-template-columns:minmax(0,1fr)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .gallery{gap:32px 20px}
+  .gallery figcaption{flex-direction:column;gap:4px}
+  .gallery figcaption b{font-size:16px}
+  .sound #soundLabel{display:none}
+  .sound{padding:12px}
+  h1{font-size:48px}
+  h2{font-size:32px}
+  .lead{font-size:16px;line-height:1.5}
+  .brand{font-size:32px}.brand svg{width:32px;height:32px}
+  .nav{gap:16px}
+  .plate{padding:32px 24px}
+  .spec dd{font-size:24px}
+  .specs{gap:24px 16px}
+  .deck{padding-top:56px;padding-bottom:64px}
+  .frame{box-shadow:0 0 0 8px var(--foam),0 0 0 16px var(--sea),16px 16px 0 16px var(--deeper);width:calc(100% - 32px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .waves,.status i,.sound.on .eq i,.sound:not(.on) #soundLabel{animation:none}
+  .gallery figure{transition:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header class="wrap top">
+  <a class="brand" href="#top" aria-label="Rigtopia home"><img src="assets/logo.png" width="900" height="217" alt="Rigtopia"></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#plate">Specs</a>
+    <a href="#fleet">Fleet</a>
+    <a href="#whitelist">Whitelist</a>
+    <a href="#voyage">Voyage</a>
+    <span class="status"><i></i>Mint: TBA</span>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i>1,100 rigs on Robinhood Chain</div>
+        <h1>The rigs are out at sea.</h1>
+        <p class="lead">Rigtopia is a collection of 1,100 pixel offshore platforms. Pick your rig, plant it in the water, and join the crew.</p>
+        <div class="actions">
+          <span class="btn btn-main" role="link" aria-disabled="true">Mint price: TBA</span>
+          <a class="btn btn-ghost" href="#whitelist">Apply for whitelist</a>
+        </div>
+      </div>
+      <div class="frame">
+        <img src="assets/rig.gif" width="640" height="640" alt="A pixel art offshore oil platform with a red and white derrick, helipad and crane, standing on four orange legs in the open sea">
+      </div>
+    </div>
+  </section>
+  <div class="waves" aria-hidden="true"></div>
+
+  <section class="deck d1" id="plate">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow"><i></i>Deck level // 0 m</div>
+        <h2>Platform data</h2>
+      </div>
+      <div class="plate">
+        <div class="plate-title"><span>Rig class: Rigtopia</span><span>Status: Pre-mint</span></div>
+        <dl class="specs">
+          <div class="spec"><dt>Supply</dt><dd>1,100</dd></div>
+          <div class="spec"><dt>Mint price</dt><dd class="tba">TBA</dd></div>
+          <div class="spec"><dt>Chain</dt><dd>Robinhood</dd></div>
+          <div class="spec"><dt>Mint date</dt><dd class="tba">TBA</dd></div>
+        </dl>
+        <span class="rv-b"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="deck d2" id="fleet">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow"><i></i>Sub-surface // -50 m</div>
+        <h2>One fleet. 1,100 rigs.</h2>
+        <p class="lead">Every rig in the fleet is its own pixel platform, built for open water and set to launch on Robinhood Chain.</p>
+      </div>
+      <ul class="gallery" aria-label="Preview rigs">
+        <li><figure><img src="assets/rigs/dayshift.gif" width="384" height="384" loading="lazy" alt="Pixel offshore rig, Dayshift edition"><figcaption><b>Dayshift</b><span>Rig #0001</span></figcaption></figure></li>
+        <li><figure><img src="assets/rigs/sundown.gif" width="384" height="384" loading="lazy" alt="Pixel offshore rig, Sundown edition"><figcaption><b>Sundown</b><span>Rig #0002</span></figcaption></figure></li>
+        <li><figure><img src="assets/rigs/nightwatch.gif" width="384" height="384" loading="lazy" alt="Pixel offshore rig, Nightwatch edition"><figcaption><b>Nightwatch</b><span>Rig #0003</span></figcaption></figure></li>
+        <li><figure><img src="assets/rigs/squall.gif" width="384" height="384" loading="lazy" alt="Pixel offshore rig, Squall edition"><figcaption><b>Squall</b><span>Rig #0004</span></figcaption></figure></li>
+        <li><figure><img src="assets/rigs/glacier.gif" width="384" height="384" loading="lazy" alt="Pixel offshore rig, Glacier edition"><figcaption><b>Glacier</b><span>Rig #0005</span></figcaption></figure></li>
+        <li><figure><img src="assets/rigs/gilded.gif" width="384" height="384" loading="lazy" alt="Pixel offshore rig, Gilded edition"><figcaption><b>Gilded</b><span>Rig #0006</span></figcaption></figure></li>
+      </ul>
+      <p class="note">Concept previews. Final rigs and traits may differ.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Fleet size</span>
+          <h3>1,100 rigs</h3>
+          <p>A fixed supply of 1,100. Each rig is a separate platform with its own number.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Network</span>
+          <h3>Robinhood Chain</h3>
+          <p>Rigtopia lives on Robinhood Chain. Connect a wallet there when the mint opens.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Mint</span>
+          <h3>Details soon</h3>
+          <p>Mint price and date are still to be announced. Follow the crew channels to hear first.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="deck d3" id="voyage">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow"><i></i>Survey line // -200 m</div>
+        <h2>Voyage plan</h2>
+        <p class="lead">Three legs from the dock to open water. Dates are not set yet.</p>
+      </div>
+      <ol class="voyage">
+        <li class="leg"><span class="chip now">Now</span><h3>Build the fleet</h3><p>The rigs are being finished and the site is going up.</p></li>
+        <li class="leg"><span class="chip next">Next</span><h3>Open the mint</h3><p>1,100 rigs launch on Robinhood Chain. Price and date to be announced.</p></li>
+        <li class="leg"><span class="chip later">Later</span><h3>Beyond the mint</h3><p>What comes after launch will be shared with the crew first.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cta" id="whitelist">
+    <span id="join"></span>
+    <div class="wrap">
+      <div class="eyebrow"><i></i>Seabed // whitelist</div>
+      <h2>Apply for the whitelist.</h2>
+      <p class="lead">Three quick steps on X, then add your handle and wallet. Whitelist spots are limited.</p>
+      <div class="wl">
+        <ol class="steps" aria-label="Steps before you apply">
+          <li class="step" id="stepLike">
+            <span class="step-n">1</span>
+            <div><h3>Like the pinned post</h3><p>Open our pinned post on X and hit like.</p></div>
+            <div class="step-ctl">
+              <a class="btn btn-ghost sm" data-x="like" href="#" target="_blank" rel="noopener">Like on X</a>
+              <label class="chk dis" id="lblLike"><input type="checkbox" id="chkLike" disabled><span class="box"></span>I did it</label>
+            </div>
+          </li>
+          <li class="step" id="stepRt">
+            <span class="step-n">2</span>
+            <div><h3>Repost it</h3><p>Repost the same post so your followers see it.</p></div>
+            <div class="step-ctl">
+              <a class="btn btn-ghost sm" data-x="repost" href="#" target="_blank" rel="noopener">Repost on X</a>
+              <label class="chk dis" id="lblRt"><input type="checkbox" id="chkRt" disabled><span class="box"></span>I did it</label>
+            </div>
+          </li>
+          <li class="step" id="stepFollow">
+            <span class="step-n">3</span>
+            <div><h3>Follow us on X</h3><p>Follow our X account to stay in the loop.</p></div>
+            <div class="step-ctl">
+              <a class="btn btn-ghost sm" data-x="follow" href="#" target="_blank" rel="noopener">Follow on X</a>
+              <label class="chk dis" id="lblFollow"><input type="checkbox" id="chkFollow" disabled><span class="box"></span>I did it</label>
+            </div>
+          </li>
+        </ol>
+        <div class="form" id="wlBox">
+          <div class="form-title"><span>Whitelist form</span><span>Robinhood Chain</span></div>
+          <form id="wlForm" novalidate autocomplete="off">
+            <span class="lock" id="wlLock">Locked // finish steps 1, 2 and 3</span>
+            <fieldset id="wlFields" disabled>
+              <label class="lbl" for="xh">Your X handle</label>
+              <input type="text" id="xh" name="x_handle" placeholder="@yourhandle" maxlength="16" inputmode="text" autocapitalize="off" spellcheck="false">
+              <label class="lbl" for="wa">Wallet address</label>
+              <input type="text" id="wa" name="wallet" placeholder="0x..." maxlength="42" autocapitalize="off" spellcheck="false">
+              <input class="hp" type="text" id="hp" name="company" tabindex="-1" aria-hidden="true" autocomplete="off">
+              <p class="err" id="wlErr" role="alert"></p>
+              <button class="btn btn-main" type="submit">Submit</button>
+            </fieldset>
+          </form>
+          <div class="done" id="wlDone" hidden>
+            <h3>You are on the list</h3>
+            <p>We saved this entry. Keep your like and repost up until the list is final.</p>
+            <span class="mono" id="doneX"></span>
+            <span class="mono" id="doneW"></span>
+            <p class="demo" id="wlDemo" hidden>Preview mode: this entry was only saved in your browser. Set SUBMIT_URL in the page script to collect entries.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="foot-logo" src="assets/logo.png" width="900" height="217" alt="Rigtopia">
+    <nav class="links" aria-label="Footer">
+      <a data-x="follow" href="#" target="_blank" rel="noopener">X</a>
+      <a href="#whitelist">Whitelist</a>
+      <a href="#">OpenSea</a>
+    </nav>
+    <p class="fine">Supply 1,100 // Chain: Robinhood // Mint price: TBA</p>
+    <p class="fine">Rigtopia is an experimental digital collectible. Nothing here is a promise of financial return.</p>
+    <p class="fine">Robinhood is a third-party platform. Rigtopia is not endorsed by or affiliated with Robinhood Markets, Inc.</p>
+    <p class="fine">&copy; 2026 Rigtopia. All rights reserved.</p>
+  </div>
+</footer>
+<button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Toggle background music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="soundLabel">Sound: tap</span></button>
+<script>
+/* ===== Rigtopia config: edit these three lines ===== */
+var RIGTOPIA={
+  LIKE_URL:'',    // link to your post, people click it to like
+  REPOST_URL:'',  // link to your post, people click it to repost
+  FOLLOW_URL:'',  // link to your X profile, e.g. https://x.com/yourhandle
+  SUBMIT_URL:''   // Google Apps Script web app URL that saves entries to your sheet
+};
+</script>
+<script>
+/* ===== Animated pixel background: dusk sky, sea line, then deeper water as you scroll ===== */
+(function(){
+  var cv=document.getElementById('bg');if(!cv||!cv.getContext)return;
+  var cx=cv.getContext('2d'),SC=4,W=0,H=0,WW=0,maxCam=0,skyC=[],seaC=[],stars=[],clouds=[],bubbles=[],fish=[],rays=[];
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function hex(c){return[parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)];}
+  function ramp(stops,v){
+    for(var i=1;i<stops.length;i++){if(v<=stops[i][0]){
+      var a=stops[i-1],b=stops[i],k=(v-a[0])/(b[0]-a[0]||1),x=hex(a[1]),y=hex(b[1]);
+      return'rgb('+Math.round(x[0]+(y[0]-x[0])*k)+','+Math.round(x[1]+(y[1]-x[1])*k)+','+Math.round(x[2]+(y[2]-x[2])*k)+')';}}
+    return stops[stops.length-1][1];
+  }
+  var SKY=[[0,'#050f22'],[.4,'#0b1f42'],[.7,'#2c2a5e'],[.88,'#6a3858'],[1,'#b9533f']];
+  var SEA=[[0,'#2a78c4'],[30,'#1c5fa8'],[110,'#12427a'],[300,'#0b2d52'],[700,'#071d37'],[2000,'#05122a']];
+  function build(){
+    W=Math.ceil(innerWidth/SC);H=Math.ceil(innerHeight/SC);cv.width=W;cv.height=H;
+    WW=Math.round(H*(W<200?.74:.5));
+    var docH=Math.max(document.documentElement.scrollHeight,innerHeight);
+    maxCam=(docH-innerHeight)/SC*.32;
+    var depth=Math.ceil(maxCam+H+40),r=rng(7),i,y;
+    skyC=[];for(y=0;y<=WW;y+=3)skyC.push(ramp(SKY,y/WW));
+    seaC=[];for(y=0;y<=depth;y+=3)seaC.push(ramp(SEA,y));
+    stars=[];for(i=0;i<Math.round(W/4);i++)stars.push({x:r()*W,y:r()*WW*.85,p:r()*6.28,s:r()<.12?2:1});
+    clouds=[];for(i=0;i<6;i++)clouds.push({x:r()*W,y:WW*(.3+r()*.5),w:22+r()*30,v:.8+r()*1.6});
+    bubbles=[];for(i=0;i<Math.round(W/6);i++)bubbles.push({x:r()*W,y:r()*depth,v:3+r()*6,p:r()*6.28,big:r()<.2});
+    fish=[];for(i=0;i<Math.max(8,Math.round(W/28));i++)fish.push({x:r()*W,y:20+r()*depth,v:(3+r()*7)*(r()<.5?-1:1),hot:r()<.2,sz:r()<.3?2:1});
+    rays=[];for(i=0;i<5;i++)rays.push({x:r()*W,w:5+r()*9,p:r()*6.28});
+    draw(performance.now());
+  }
+  function rect(x,y,w,h){cx.fillRect(Math.round(x),Math.round(y),w,h);}
+  function draw(ts){
+    var t=ts/1000,sy=window.pageYOffset||0,cam=Math.min(sy/SC*.32,maxCam),wy=WW-cam,i,j,y,o;
+    cx.globalAlpha=1;
+    // sky bands
+    if(wy>0){for(y=0;y<wy;y+=3){cx.fillStyle=skyC[Math.min(skyC.length-1,Math.floor((y+cam)/3))];rect(0,y,W,3);}}
+    // stars
+    for(i=0;i<stars.length;i++){o=stars[i];y=o.y-cam;if(y>wy-2||y<0)continue;
+      cx.globalAlpha=.35+.65*Math.max(0,Math.sin(t*1.6+o.p));cx.fillStyle='#eaf4ff';rect(o.x,y,o.s,o.s);}
+    cx.globalAlpha=1;
+    // sun, half set
+    var sx=W*.74,sr=13,sunY=WW-4-cam;
+    if(sunY-sr<H){
+      cx.fillStyle='#ffb35a';
+      for(j=-sr;j<=sr;j++){var yy=sunY+j;if(yy>=wy||yy<0)continue;var hf=Math.floor(Math.sqrt(sr*sr-j*j));rect(sx-hf,yy,hf*2,1);}
+      cx.fillStyle='#ffe08a';
+      for(j=-sr+5;j<=sr-5;j++){var y2=sunY+j;if(y2>=wy||y2<0)continue;var h2=Math.floor(Math.sqrt((sr-5)*(sr-5)-j*j));rect(sx-h2,y2,h2*2,1);}
+    }
+    // clouds
+    for(i=0;i<clouds.length;i++){o=clouds[i];var cxp=((o.x+t*o.v)%(W+80))-40,cy=o.y-cam;if(cy>wy||cy<-12)continue;
+      cx.globalAlpha=.4;cx.fillStyle='#8b82b8';rect(cxp,cy,o.w,3);rect(cxp+4,cy-3,o.w-10,3);
+      cx.fillStyle='#b9b0dc';rect(cxp+o.w*.3,cy-6,o.w*.35,3);cx.globalAlpha=1;}
+    // distant rig on the horizon
+    var rx=W<200?W*.78:W*.47,ry=wy-1+Math.round(Math.sin(t*.9));
+    if(ry>-20&&ry<H+4){cx.fillStyle='#09162b';
+      rect(rx+5,ry-14,2,14);rect(rx+4,ry-16,4,2);rect(rx,ry-8,14,2);rect(rx+1,ry-6,2,6);rect(rx+10,ry-6,2,6);rect(rx+12,ry-12,2,4);
+      if(Math.floor(t*1.2)%2===0){cx.fillStyle='#ff4d2e';rect(rx+5,ry-18,2,2);}}
+    // water body
+    var d0=Math.max(0,-wy);
+    for(y=Math.max(0,Math.floor(wy));y<H;y+=3){cx.fillStyle=seaC[Math.min(seaC.length-1,Math.floor((y-wy)/3))];rect(0,y,W,3);}
+    // sun glitter
+    if(wy>-4&&wy<H){cx.fillStyle='#ffd27a';
+      for(i=0;i<9;i++){var gy=wy+4+i*3,gw=10-i,gx=sx+Math.sin(t*2+i*1.7)*(3+i)-gw/2;cx.globalAlpha=.5-i*.04;rect(gx,gy,gw,1);}cx.globalAlpha=1;}
+    // light shafts
+    for(i=0;i<rays.length;i++){o=rays[i];var bx=o.x+Math.sin(t*.4+o.p)*6;
+      for(j=0;j<110;j+=2){var ry2=wy+j;if(ry2<0||ry2>H)continue;cx.globalAlpha=.07*(1-j/110);cx.fillStyle='#bfe0ff';rect(bx+j*.55,ry2,o.w+j*.08,2);}}
+    cx.globalAlpha=1;
+    // wave layers
+    var cols=['#4a90d9','#2a78c4','#1c5fa8'];
+    for(j=2;j>=0;j--){
+      for(i=0;i<W;i+=2){
+        var wv=Math.sin(i*.09+t*(1.1+j*.3)+j*2)*1.6+Math.sin(i*.037-t*.7+j)*1.4,top=Math.round(wy+j*3+wv);
+        if(top<-4||top>H)continue;
+        cx.fillStyle=cols[j];rect(i,top,2,4);
+        if(j===0&&wv>1.6){cx.fillStyle='#eaf4ff';rect(i,top,2,1);}
+      }
+    }
+    // bubbles
+    var span=(seaC.length*3);
+    for(i=0;i<bubbles.length;i++){o=bubbles[i];var by=((o.y-t*o.v)%span+span)%span+wy+8,bxp=o.x+Math.sin(t*1.3+o.p)*2;
+      if(by<wy+6||by>H)continue;cx.globalAlpha=.45;cx.fillStyle='#cfe8ff';rect(bxp,by,o.big?2:1,o.big?2:1);}
+    cx.globalAlpha=1;
+    // fish
+    for(i=0;i<fish.length;i++){o=fish[i];var fx=((o.x+t*o.v)%(W+40)+W+40)%(W+40)-20,fy=wy+o.y+Math.sin(t*.8+i)*2,dir=o.v>0?1:-1,z=o.sz;
+      if(fy<wy+12||fy>H)continue;
+      cx.globalAlpha=.55;cx.fillStyle=o.hot?'#f4813a':'#7fc4ff';
+      rect(fx,fy,4*z,2*z);rect(fx+(dir>0?-2:4)*z,fy-(z>1?1:0),2*z,2*z+(z>1?2:0));
+      cx.fillStyle='#06182c';rect(fx+(dir>0?3:0)*z,fy,1,1);}
+    cx.globalAlpha=1;
+  }
+  var last=0;
+  function frame(ts){requestAnimationFrame(frame);if(ts-last<33)return;last=ts;draw(ts);}
+  addEventListener('resize',function(){build();});
+  window.addEventListener('load',build);
+  build();
+  if(reduce){addEventListener('scroll',function(){draw(0);},{passive:true});}
+  else{requestAnimationFrame(frame);}
+})();
+</script>
+<script>
+/* ===== Whitelist: like + repost + follow gate, then wallet + X handle ===== */
+(function(){
+  var C=window.RIGTOPIA||{};
+  var urls={like:C.LIKE_URL||'#',repost:C.REPOST_URL||'#',follow:C.FOLLOW_URL||'#'};
+  var $=function(i){return document.getElementById(i)};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-x]'),function(a){a.href=urls[a.getAttribute('data-x')];});
+  var tasks=[['like','Like','stepLike'],['repost','Rt','stepRt'],['follow','Follow','stepFollow']].map(function(t){
+    return{key:t[0],chk:$('chk'+t[1]),lbl:$('lbl'+t[1]),step:$(t[2])};
+  });
+  var fields=$('wlFields'),lock=$('wlLock'),form=$('wlForm'),err=$('wlErr');
+  function refresh(){
+    var ok=tasks.every(function(t){return t.chk.checked;});
+    fields.disabled=!ok;lock.hidden=ok;
+    tasks.forEach(function(t){t.step.classList.toggle('ok',t.chk.checked);});
+  }
+  tasks.forEach(function(t){
+    document.querySelector('[data-x="'+t.key+'"]').addEventListener('click',function(){t.chk.disabled=false;t.lbl.classList.remove('dis');});
+    t.chk.addEventListener('change',refresh);
+  });
+  function showDone(x,w,demo){
+    form.hidden=true;$('wlDone').hidden=false;
+    $('doneX').textContent=x;$('doneW').textContent=w;$('wlDemo').hidden=!demo;
+  }
+  try{var prev=JSON.parse(localStorage.getItem('rigtopia-wl')||'null');if(prev&&prev.x&&prev.wallet){showDone(prev.x,prev.wallet,!C.SUBMIT_URL);}}catch(e){}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();err.textContent='';
+    if(!tasks.every(function(t){return t.chk.checked;})){err.textContent='Finish steps 1, 2 and 3 first.';return;}
+    if($('hp').value){return;}
+    var x=$('xh').value.trim().replace(/^@/,''),w=$('wa').value.trim();
+    if(!/^[A-Za-z0-9_]{1,15}$/.test(x)){err.textContent='Enter your X handle, up to 15 letters, numbers or underscores.';$('xh').focus();return;}
+    if(!/^0x[a-fA-F0-9]{40}$/.test(w)){err.textContent='Wallet must start with 0x and have 40 more characters.';$('wa').focus();return;}
+    var entry={x:'@'+x,wallet:w,liked:true,reposted:true,followed:true,at:new Date().toISOString()};
+    var btn=form.querySelector('button[type=submit]');btn.disabled=true;
+    function ok(){try{localStorage.setItem('rigtopia-wl',JSON.stringify(entry));}catch(e){}showDone(entry.x,entry.wallet,!C.SUBMIT_URL);}
+    if(!C.SUBMIT_URL){ok();return;}
+    fetch(C.SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(entry)})
+      .then(ok).catch(function(){btn.disabled=false;err.textContent='Could not send. Check your connection and try again.';});
+  });
+  refresh();
+})();
+</script>
+<script>
+(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var btn=document.getElementById('sound'),label=document.getElementById('soundLabel');
+  if(!AC){btn.hidden=true;return;}
+  var ctx,master,wet,timer,nextT=0,step=0,on=false,started=false,pulse,noiseGain;
+  var BPM=84,S16=60/BPM/4;
+  var chords=[[57,60,64],[53,57,60],[60,64,67],[55,59,62]];
+  var bass=[45,41,48,43];
+  var mel=[[[0,76,6],[8,72,4],[12,74,4]],[[0,77,6],[8,76,4],[12,72,4]],[[0,79,6],[8,76,4],[12,72,4]],[[0,74,6],[8,71,4],[12,74,4]]];
+  var arp=[0,1,2,1,2,1,0,1];
+  function hz(n){return 440*Math.pow(2,(n-69)/12);}
+  function pulseWave(d){var N=32,re=new Float32Array(N),im=new Float32Array(N);for(var n=1;n<N;n++){re[n]=2/(n*Math.PI)*Math.sin(n*Math.PI*d);}return ctx.createPeriodicWave(re,im);}
+  function note(type,f,t,dur,vol,dest,wave,atk,rel){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    if(wave){o.setPeriodicWave(wave);}else{o.type=type;}
+    o.frequency.setValueAtTime(f,t);
+    atk=atk||0.01;rel=rel||0.08;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(vol,t+atk);
+    g.gain.setValueAtTime(vol,t+Math.max(dur-rel,atk));
+    g.gain.linearRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+0.05);
+  }
+  function build(){
+    ctx=new AC();
+    master=ctx.createGain();master.gain.value=0.0001;
+    var lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;
+    master.connect(lp);lp.connect(ctx.destination);
+    var d=ctx.createDelay(1);d.delayTime.value=60/BPM*0.75;
+    var fb=ctx.createGain();fb.gain.value=0.38;
+    var dl=ctx.createBiquadFilter();dl.type='lowpass';dl.frequency.value=2200;
+    wet=ctx.createGain();wet.gain.value=0.9;
+    wet.connect(d);d.connect(dl);dl.connect(fb);fb.connect(d);dl.connect(master);
+    pulse=pulseWave(0.25);
+    // sea wash
+    var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),ch=buf.getChannelData(0);
+    for(var i=0;i<len;i++){ch[i]=Math.random()*2-1;}
+    var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+    var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=700;bp.Q.value=0.6;
+    noiseGain=ctx.createGain();noiseGain.gain.value=0.05;
+    var lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=0.11;lg.gain.value=0.04;
+    lfo.connect(lg);lg.connect(noiseGain.gain);
+    src.connect(bp);bp.connect(noiseGain);noiseGain.connect(master);
+    src.start();lfo.start();
+  }
+  function sched(s,t){
+    var bar=Math.floor(s/16)%4,k=s%16,cyc=Math.floor(s/64),ch=chords[bar];
+    if(k===0){
+      ch.forEach(function(n){note('triangle',hz(n),t,S16*16,0.07,master,null,0.35,0.5);});
+      note('triangle',hz(bass[bar]-12),t,S16*8,0.16,master,null,0.02,0.2);
+      note('triangle',hz(bass[bar]-12),t+S16*8,S16*7,0.13,master,null,0.02,0.2);
+    }
+    if(k%4===0){note('square',hz(bass[bar]),t,S16*1.5,0.035,master,null,0.005,0.08);}
+    if(k%2===0){
+      var idx=arp[(k/2)%arp.length],n=ch[idx]+12+((k%8===6)?12:0);
+      note('square',hz(n),t,S16*1.8,0.045,master,pulse,0.005,0.1);
+      note('square',hz(n),t,S16*1.8,0.02,wet,pulse,0.005,0.1);
+    }
+    if(cyc%2===1){
+      mel[bar].forEach(function(m){if(m[0]===k){
+        note('square',hz(m[1]),t,S16*m[2],0.06,master,pulse,0.01,0.15);
+        note('square',hz(m[1]),t,S16*m[2],0.05,wet,pulse,0.01,0.15);
+      }});
+    }
+    if(k%8===4){ // soft tick
+      var o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';
+      o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(50,t+0.12);
+      g.gain.setValueAtTime(0.09,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.14);
+      o.connect(g);g.connect(master);o.start(t);o.stop(t+0.16);
+    }
+  }
+  function tick(){
+    while(nextT<ctx.currentTime+0.25){sched(step,nextT);nextT+=S16;step++;}
+  }
+  function fade(to){
+    var t=ctx.currentTime;master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(Math.max(master.gain.value,0.0001),t);
+    master.gain.linearRampToValueAtTime(Math.max(to,0.0001),t+1.2);
+  }
+  function setUI(){
+    btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');
+    label.textContent=on?'Sound: on':'Sound: off';
+  }
+  function start(){
+    try{
+      if(!ctx){build();}
+      ctx.resume();
+      if(!started){started=true;nextT=ctx.currentTime+0.1;}
+      else{nextT=Math.max(nextT,ctx.currentTime+0.05);}
+      clearInterval(timer);timer=setInterval(tick,50);
+      fade(0.9);on=true;setUI();
+      try{localStorage.setItem('rigfi-sound','on');}catch(e){}
+    }catch(e){on=false;setUI();}
+  }
+  function stop(){
+    if(!ctx)return;
+    fade(0.0001);on=false;setUI();
+    setTimeout(function(){if(!on){clearInterval(timer);ctx.suspend();}},1400);
+    try{localStorage.setItem('rigfi-sound','off');}catch(e){}
+  }
+  function blip(f){
+    if(!on||!ctx)return;var t=ctx.currentTime;
+    note('square',f,t,0.07,0.05,master,null,0.003,0.03);
+    note('square',f*1.5,t+0.07,0.09,0.05,master,null,0.003,0.04);
+  }
+  btn.addEventListener('click',function(e){e.stopPropagation();if(on){stop();}else{start();}});
+  var muted=false;
+  try{muted=localStorage.getItem('rigfi-sound')==='off';}catch(e){}
+  function firstTouch(e){
+    if(btn.contains(e.target)){return;}
+    document.removeEventListener('pointerdown',firstTouch);
+    document.removeEventListener('keydown',firstTouch);
+    if(!muted&&!on){start();}
+  }
+  document.addEventListener('pointerdown',firstTouch);
+  document.addEventListener('keydown',firstTouch);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.btn,.nav a,.links a');if(a){blip(660);}});
+  document.addEventListener('visibilitychange',function(){
+    if(!ctx||!on)return;
+    if(document.hidden){clearInterval(timer);ctx.suspend();}
+    else{ctx.resume();nextT=ctx.currentTime+0.05;clearInterval(timer);timer=setInterval(tick,50);}
+  });
+  setUI();
+  if(muted){label.textContent='Sound: off';}
+})();
+</script>
+</body>
+</html>
